@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 미국 은퇴 트렌드 리포트 | Redbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #CB0000;
+    --red-dark: #A00000;
+    --black: #1A1A19;
+    --black-2: #262625;
+    --gray-dark: #4a4a48;
+    --gray-mid: #9a9a98;
+    --gray-light: #e4e4e0;
+    --bg: #F9F9F9;
+    --white: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--black);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-light);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--red);
+  }
+  .nav-logo span { color: var(--black); }
+  .nav-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--white);
+    padding: 80px 2rem 64px;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: var(--white);
+    border-radius: 50%;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.6); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    color: var(--black);
+    margin-bottom: 24px;
+  }
+  .hero h1 .accent { color: var(--red); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--gray-dark);
+    line-height: 1.8;
+    max-width: 620px;
+    margin-bottom: 36px;
+  }
+  .hero-sub strong { color: var(--black); font-weight: 700; }
+
+  .hero-source {
+    font-size: 0.72rem;
+    color: var(--gray-mid);
+    border-left: 2px solid var(--red);
+    padding-left: 12px;
+    line-height: 1.6;
+  }
+
+  /* SECTIONS */
+  section { padding: 72px 2rem; }
+  .inner { max-width: 860px; margin: 0 auto; }
+
+  .sec-bg-white { background: var(--white); border-bottom: 1px solid var(--gray-light); }
+  .sec-bg-gray  { background: var(--bg);    border-bottom: 1px solid var(--gray-light); }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+    color: var(--black);
+    margin-bottom: 18px;
+  }
+  .section-title .accent { color: var(--red); }
+  .section-body {
+    font-size: 1rem;
+    color: var(--gray-dark);
+    line-height: 1.8;
+    max-width: 680px;
+    margin-bottom: 0;
+  }
+  .section-body strong { color: var(--black); font-weight: 700; }
+
+  /* COMPANY CARDS */
+  .companies {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 40px 0;
+  }
+  .company-card {
+    background: var(--bg);
+    border: 1px solid var(--gray-light);
+    border-top: 3px solid var(--red);
+    padding: 24px 20px;
+    border-radius: 4px;
+  }
+  .company-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+  .company-desc {
+    font-size: 0.84rem;
+    color: var(--gray-dark);
+    line-height: 1.65;
+  }
+
+  /* STATS */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .stat-row.single { grid-template-columns: 1fr; }
+
+  .stat-box {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    padding: 28px 22px 24px;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .stat-row.single .stat-box {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    text-align: left;
+  }
+  .stat-num {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--red);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .stat-row.single .stat-num { margin-bottom: 0; font-size: 3.2rem; }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--gray-dark);
+    line-height: 1.55;
+  }
+  .stat-label strong {
+    color: var(--black);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.88rem;
+  }
+  .stat-source {
+    font-size: 0.68rem;
+    color: var(--gray-mid);
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* QUOTE */
+  .quote-block {
+    border-left: 3px solid var(--red);
+    padding: 20px 24px;
+    background: var(--bg);
+    border-radius: 0 4px 4px 0;
+    margin-top: 36px;
+    font-size: 0.95rem;
+    color: var(--gray-dark);
+    font-style: italic;
+    line-height: 1.75;
+  }
+  .quote-attr {
+    font-style: normal;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gray-mid);
+    margin-top: 10px;
+    display: block;
+  }
+
+  /* PROBLEM */
+  .problem-intro {
+    background: var(--bg);
+    border: 1px solid var(--gray-light);
+    border-left: 3px solid var(--black);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+    margin: 32px 0;
+    font-size: 0.97rem;
+    color: var(--gray-dark);
+    line-height: 1.75;
+  }
+  .problem-intro strong { color: var(--black); font-weight: 700; }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 32px 0 0;
+  }
+  .problem-card {
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    padding: 24px 20px;
+    border-radius: 4px;
+  }
+  .problem-tag {
+    display: inline-block;
+    background: #fdeaea;
+    color: var(--red-dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .problem-title {
+    font-size: 0.97rem;
+    font-weight: 800;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+  .problem-desc {
+    font-size: 0.83rem;
+    color: var(--gray-dark);
+    line-height: 1.65;
+  }
+
+  .warning-red {
+    background: #fdeaea;
+    border: 1px solid #f5b8b8;
+    border-radius: 4px;
+    padding: 22px 26px;
+    margin-top: 32px;
+    font-size: 0.95rem;
+    color: #7a0000;
+    line-height: 1.75;
+  }
+  .warning-red strong { color: var(--red-dark); }
+
+  /* COMPARE */
+  .auto-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    margin: 40px 0;
+    align-items: stretch;
+  }
+  .compare-col {
+    border: 1px solid var(--gray-light);
+    padding: 32px 24px;
+    border-radius: 4px;
+  }
+  .compare-col.before { background: var(--bg); }
+  .compare-col.after  { background: var(--black); }
+  .compare-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+  }
+  .compare-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .compare-col.before .compare-label { color: var(--gray-mid); }
+  .compare-col.after  .compare-label { color: var(--red); }
+  .compare-col.before .compare-title { color: var(--black); }
+  .compare-col.after  .compare-title { color: var(--white); }
+  .compare-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .compare-col.before .compare-desc { color: var(--gray-dark); }
+  .compare-col.after  .compare-desc { color: #aaa; }
+  .compare-desc { font-size: 0.85rem; line-height: 1.65; }
+
+  .who-box {
+    background: var(--black);
+    border-radius: 4px;
+    padding: 28px 28px;
+    margin-top: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .who-badge {
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .who-text {
+    font-size: 0.93rem;
+    color: #aaa;
+    line-height: 1.75;
+  }
+  .who-text strong { color: var(--white); }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    margin: 48px 0;
+    padding-left: 36px;
+    border-left: 2px solid var(--gray-light);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot {
+    position: absolute;
+    left: -43px;
+    top: 5px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--gray-light);
+  }
+  .timeline-item.active .timeline-dot {
+    background: var(--red);
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(203,0,0,0.12);
+  }
+  .timeline-age {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .timeline-item.active .timeline-age { color: var(--red); }
+  .timeline-item:not(.active) .timeline-age { color: var(--gray-mid); }
+  .timeline-title {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+  .timeline-item.active .timeline-title { color: var(--black); }
+  .timeline-item:not(.active) .timeline-title { color: var(--gray-mid); }
+  .timeline-desc { font-size: 0.84rem; line-height: 1.65; }
+  .timeline-item.active .timeline-desc { color: var(--gray-dark); }
+  .timeline-item:not(.active) .timeline-desc { color: #c0c0bc; }
+  .timeline-item.active {
+    background: #fff8f8;
+    border: 1px solid #f5c0c0;
+    border-left: 3px solid var(--red);
+    border-radius: 0 4px 4px 0;
+    padding: 16px 20px 16px 20px;
+    margin-left: -20px;
+  }
+  .timeline-item.active .timeline-dot {
+    left: -56px;
+  }
+
+  .warning-box {
+    background: var(--bg);
+    border: 1px solid var(--gray-light);
+    border-left: 3px solid var(--red);
+    border-radius: 0 4px 4px 0;
+    padding: 24px 28px;
+    margin-top: 40px;
+  }
+  .warn-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .warning-box p {
+    font-size: 0.97rem;
+    color: var(--gray-dark);
+    line-height: 1.8;
+  }
+  .warning-box p strong { color: var(--black); font-weight: 700; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--black-2);
+    padding: 80px 2rem;
+  }
+  .cta-inner { max-width: 860px; margin: 0 auto; }
+  .cta-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .cta-title {
+    font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .cta-sub {
+    font-size: 1rem;
+    color: #888;
+    line-height: 1.75;
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+  .cta-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 800;
+    padding: 16px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 16px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    border: 1.5px solid #444;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-secondary:hover { border-color: #888; background: rgba(255,255,255,0.06); }
+
+  /* FOOTNOTES */
+  .footnotes {
+    background: var(--bg);
+    border-top: 1px solid var(--gray-light);
+    padding: 40px 2rem;
+  }
+  .footnotes-inner { max-width: 860px; margin: 0 auto; }
+  .footnotes-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 16px;
+  }
+  .footnotes ol { padding-left: 20px; }
+  .footnotes li {
+    font-size: 0.75rem;
+    color: var(--gray-mid);
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+  .disclaimer {
+    margin-top: 20px;
+    font-size: 0.7rem;
+    color: #c0c0bc;
+    line-height: 1.6;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-light);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black-2);
+    border-top: 1px solid #333;
+    padding: 24px 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--red);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .footer-logo span { color: #555; }
+  .footer-copy { font-size: 0.72rem; color: #444; }
+
+  sup.fn {
+    font-size: 0.6em;
+    color: var(--red);
+    font-weight: 700;
+    vertical-align: super;
+    margin-left: 1px;
+  }
+
+  @media (max-width: 640px) {
+    .companies, .stat-row, .problem-grid { grid-template-columns: 1fr; }
+    .auto-compare { grid-template-columns: 1fr; }
+    .compare-arrow { display: none; }
+    .cta-buttons { flex-direction: column; }
+    .who-box { flex-direction: column; gap: 12px; }
+    .stat-row.single .stat-box { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RED<span>BOOK</span></div>
+  <div class="nav-tag">2026 은퇴 트렌드 리포트</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Breaking 2026</div>
+    <h1>미국 은퇴연금이<br><span class="accent">자동화</span>됩니다</h1>
+    <p class="hero-sub">
+      Fidelity, Vanguard, BlackRock이 동시에 움직이기 시작했습니다.<br>
+      <strong>401(k)에 어뉴이티를 탑재하는 시대가 열렸습니다.</strong><br>
+      모르면 손해, 알면 내 은퇴가 달라집니다.
+    </p>
+    <div class="hero-source">
+      <strong style="color: #CB0000; font-style: normal;">📰 2026년 6월 13일 보도</strong><br>
+      Moneywise — "Fidelity, Vanguard and BlackRock are all adding annuities to 401(k) plans — betting retirees want pension-like income"<br>
+      원데이터: Fidelity · Vanguard · BlackRock 공식 발표 / Corebridge Financial Survey / U.S. Bureau of Labor Statistics / EBRI
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: TREND -->
+<section class="sec-bg-gray">
+  <div class="inner">
+    <div class="section-label">미국 은퇴 트렌드</div>
+    <h2 class="section-title">3대 자산운용사가<br>동시에 같은 결정을 내렸습니다</h2>
+    <p class="section-body">
+      2026년, 미국 최대 퇴직연금 운용사들이 어뉴이티를 401(k) 안에 통합하기 시작했습니다.
+      단순한 상품 추가가 아닙니다. <strong>은퇴 소득 구조 자체를 바꾸는 패러다임 전환</strong>입니다.
+    </p>
+
+    <div class="companies">
+      <div class="company-card">
+        <div class="company-name">Fidelity<sup class="fn">1</sup></div>
+        <div class="company-desc">401(k) 내 어뉴이티 통합 옵션 공식 출시. 미국 최대 퇴직연금 플랫폼이 움직였습니다.</div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">Vanguard<sup class="fn">2</sup></div>
+        <div class="company-desc">"Target Retirement Lifetime Income Trusts" 출시. 저축을 평생 안정 소득으로 전환합니다.</div>
+      </div>
+      <div class="company-card">
+        <div class="company-name">BlackRock<sup class="fn">3</sup></div>
+        <div class="company-desc">세계 최대 자산운용사도 합류. 401(k)를 통한 평생 소득 솔루션 제공에 나섰습니다.</div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-num">15%</div>
+        <div class="stat-label">
+          <strong>전통 연금(DB) 보유 민간 근로자</strong>
+          연금은 이미 사라지고 있습니다
+          <span class="stat-source">출처: Bureau of Labor Statistics<sup class="fn">5</sup></span>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">71%</div>
+        <div class="stat-label">
+          <strong>DB 연금 플랜 감소율 (1979년 대비)</strong>
+          고용주 책임이 개인 책임으로 완전히 전환됐습니다
+          <span class="stat-source">출처: EBRI, 2019<sup class="fn">6</sup></span>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">56%</div>
+        <div class="stat-label">
+          <strong>"죽기 전 돈이 바닥날까 두렵다"</strong>
+          자산이 있어도 쓰지 못하는 공포입니다
+          <span class="stat-source">출처: Corebridge Financial Survey<sup class="fn">7</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row single">
+      <div class="stat-box">
+        <div class="stat-num">75%</div>
+        <div class="stat-label">
+          <strong>은퇴자 4명 중 3명 — "평생 보장 소득이 있으면 행복할 것"</strong>
+          안정적 소득이 은퇴의 핵심 니즈라는 것을 데이터가 말해줍니다.
+          <span class="stat-source">출처: Corebridge Financial Survey<sup class="fn">7</sup></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      "매일 수천 명의 미국인이 은퇴합니다. 많은 이들이 저축이 바닥날까 두려워합니다.
+      Vanguard의 새로운 플랜은 저축을 안정적인 소득으로 전환해 자신감과 예측 가능성을 제공합니다."
+      <span class="quote-attr">— Brian Miller, Head of Multi-Asset Product Management, Vanguard<sup class="fn">2</sup></span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: PROBLEM -->
+<section class="sec-bg-white">
+  <div class="inner">
+    <div class="section-label">401(K)만 있다면?</div>
+    <h2 class="section-title">돈은 쌓였는데<br><span class="accent">못 꺼내 쓰는</span> 함정</h2>
+    <p class="section-body">
+      열심히 모은 401(k), 하지만 막상 은퇴하면 예상치 못한 문제들이 기다리고 있습니다.
+      특히 성실하게 저축해온 한인 은퇴자분들에게 더욱 위험한 구조입니다.
+    </p>
+
+    <div class="problem-intro">
+      "저는 401K만 그냥 하는데 잘하고 있는지 모르겠어요."<br>
+      <strong>대부분의 은퇴준비자들은 이렇게 말합니다.</strong> 무작정 모으기는 하는데, 그래서 어쩌란 말인지 그림이 안 그려지기 때문입니다.
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-tag">세금 폭탄</div>
+        <div class="problem-title">RMD 강제 인출</div>
+        <div class="problem-desc">73세가 되면 원하든 원치 않든 401(k)에서 강제 인출해야 합니다. 갑자기 소득이 올라가며 세율 구간이 한 번에 점프합니다.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-tag">보험료 급등</div>
+        <div class="problem-title">메디케어 IRMAA</div>
+        <div class="problem-desc">소득이 기준을 넘으면 메디케어 파트 B·D 보험료가 추가 부과됩니다. 은퇴 후에도 세금과 보험료가 올라가는 악순환입니다.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-tag">소셜 삭감</div>
+        <div class="problem-title">소셜시큐리티 과세</div>
+        <div class="problem-desc">소득이 높아지면 소셜시큐리티 혜택의 최대 85%가 과세 대상이 됩니다. 모을 때도, 받을 때도, 세금에서 자유롭지 못합니다.</div>
+      </div>
+    </div>
+
+    <div class="warning-red">
+      은퇴했는데도 <strong>세금은 여전히 많고, 메디케어 비용은 올라가고, 소셜은 깎여서 받는 어이없는 상황.</strong><br>
+      돈 모으는 데 진심인 한인 은퇴자분들에게 더욱 위험합니다.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: SOLUTION -->
+<section class="sec-bg-gray">
+  <div class="inner">
+    <div class="section-label">어뉴이티가 해결책인 이유</div>
+    <h2 class="section-title">모으는 자동화에서<br><span class="accent">받는 자동화</span>로</h2>
+    <p class="section-body">
+      401(k)가 자동으로 돈을 쌓아주는 구조를 만들었다면,
+      어뉴이티는 은퇴 후 <strong>자동으로 돈을 받는 구조</strong>를 완성합니다.
+      Fidelity, Vanguard, BlackRock이 선택한 이유가 바로 여기에 있습니다.
+    </p>
+
+    <div class="auto-compare">
+      <div class="compare-col before">
+        <div class="compare-label">기존 구조</div>
+        <div class="compare-title">모으는 자동화만</div>
+        <div class="compare-desc">401(k)로 자동 납입. 하지만 은퇴 후 인출은 언제, 얼마를, 어떻게 꺼낼지 모두 내가 결정해야 합니다. 결국 못 쓰고 남기거나, RMD로 강제 인출됩니다.</div>
+      </div>
+      <div class="compare-arrow">
+        <svg width="28" height="28" fill="none" stroke="#CB0000" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </div>
+      <div class="compare-col after">
+        <div class="compare-label">새로운 구조</div>
+        <div class="compare-title">받는 자동화까지</div>
+        <div class="compare-desc">어뉴이티를 통해 은퇴 후 매달 자동으로 소득이 들어옵니다. 죽을 때까지. 주식시장이 흔들려도, 내 월 소득은 변하지 않습니다.</div>
+      </div>
+    </div>
+
+    <div class="who-box">
+      <div class="who-badge">핵심 포인트</div>
+      <div class="who-text">
+        어뉴이티는 더 이상 특정 보험사에서 특정 사람에게만 파는 상품이 아닙니다.
+        <strong>Fidelity, Vanguard, BlackRock이 직접 401(k) 안으로 가져온 은퇴 소득의 필수 도구</strong>가 됐습니다.
+        미국 은퇴 시스템이 공식적으로 인정한 구조입니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: TIMING -->
+<section class="sec-bg-white">
+  <div class="inner">
+    <div class="section-label">지금 당장 해야 할 이유</div>
+    <h2 class="section-title">은퇴 <span class="accent">5~10년 전</span>이<br>골든타임입니다</h2>
+    <p class="section-body">
+      은퇴 자동화 구조는 하루아침에 세팅되지 않습니다.
+      세금 전략, 소득 배분, 어뉴이티 구조 설계까지 — 지금 시작해야 은퇴 당일에 작동합니다.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-age">40대 초반</div>
+        <div class="timeline-title">401(k) 자동 납입 시작</div>
+        <div class="timeline-desc">모으는 구조만 있는 시기. 아직 인출 전략은 필요하지 않습니다.</div>
+      </div>
+      <div class="timeline-item active">
+        <div class="timeline-dot"></div>
+        <div class="timeline-age">▶ 지금 여기 — 50대 초중반 (은퇴 5~10년 전)</div>
+        <div class="timeline-title">받는 자동화 구조 설계 시작</div>
+        <div class="timeline-desc">세금 효율적 전환, 어뉴이티 구조 설계, 소셜시큐리티 수령 타이밍 최적화. 지금 시작해야 은퇴 당일에 작동합니다. 이 시기를 놓치면 선택지가 줄어듭니다.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-age">은퇴 당일</div>
+        <div class="timeline-title">소득 자동화 가동</div>
+        <div class="timeline-desc">설계된 구조가 매달 자동으로 작동합니다.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-age">73세</div>
+        <div class="timeline-title">RMD 시작 — 준비 없으면 세금 폭탄</div>
+        <div class="timeline-desc">미리 설계해 두면 RMD 충격을 최소화할 수 있습니다.</div>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <div class="warn-label">주의</div>
+      <p>
+        자동화 은퇴 구조 세팅에는 <strong>충분한 시간</strong>이 필요합니다.
+        어뉴이티 구조 설계, Roth 전환 타이밍, 소셜시큐리티 수령 전략은
+        <strong>은퇴 직전에 시작하면 이미 늦습니다.</strong>
+        은퇴가 5~10년 남았다면, 지금이 마지막 타이밍입니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-label">전문가와 함께 시작하세요</div>
+    <h2 class="cta-title">내 은퇴 소득 구조,<br>지금 점검하세요</h2>
+    <p class="cta-sub">
+      401(k) 잔액이 아닌, 매달 받을 소득으로 은퇴를 설계합니다.<br>
+      무료 진단 또는 LA 현장 상담으로 시작하세요.
+    </p>
+    <div class="cta-buttons">
+      <a href="https://stan.store/redbook/p/30---3ys982op" target="_blank" class="btn-primary">무료 은퇴소득 진단 받기 →</a>
+      <a href="https://forms.gle/HZYAxXoKjzyUCnYs6" target="_blank" class="btn-secondary">LA 현장 상담 신청</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTNOTES -->
+<div class="footnotes">
+  <div class="footnotes-inner">
+    <div class="footnotes-title">출처 및 참고자료</div>
+    <ol>
+      <li>Fidelity Investments — 401(k) 어뉴이티 통합 플랜 공식 발표 (2026)</li>
+      <li>Vanguard — "Target Retirement Lifetime Income Trusts" 출시 발표. Brian Miller, Head of Multi-Asset Product Management 인용 포함 (2026)</li>
+      <li>BlackRock — 401(k) 내 평생 소득 솔루션 공식 출시 (2026)</li>
+      <li>Callan Institute — 퇴직연금 시장 분석 보고서</li>
+      <li>U.S. Bureau of Labor Statistics — 민간 부문 DB 연금 보유율 약 15% (최신 데이터 기준)</li>
+      <li>Employee Benefit Research Institute (EBRI) — 1979년 대비 DB 연금 플랜 71% 감소 (2019년 보고서)</li>
+      <li>Corebridge Financial — 은퇴자 소득 불안 서베이: 56% 고갈 공포 / 75% 평생소득 행복 동의</li>
+    </ol>
+    <p class="disclaimer">
+      본 리포트는 Moneywise (June 13, 2026) 기사 및 각 기관의 공식 데이터를 기반으로 Redbook이 편집·정리한 교육 자료입니다.
+      투자·보험 상품 가입 전 반드시 전문가와 상담하시기 바랍니다.
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">RED<span>BOOK</span></div>
+  <div class="footer-copy">© 2026 Redbook · @redbook.retire · 본 자료는 교육 목적으로 제작되었습니다</div>
+</footer>
+
+</body>
+</html>
